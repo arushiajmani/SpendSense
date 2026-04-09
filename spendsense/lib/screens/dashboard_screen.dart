@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import '../services/mock_ml_service.dart';
+import '../services/transaction_service.dart';
 import '../models/transaction.dart';
 import '../models/impulse_radar.dart';
 import '../widgets/positive_friction_dialog.dart';
 import '../screens/budget_goals_screen.dart';
+import 'manual_entry_screen.dart';
+import 'upload_passbook_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -28,6 +31,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Future<void> _loadData() async {
+    final mockTxns = await _mlService.getTransactions();
+    TransactionService().init(mockTxns);
     final transactions = await _mlService.getTransactions();
     final radar = await _mlService.getImpulseRadar();
     final patterns = await _mlService.getBehavioralPatterns();
@@ -245,9 +250,42 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ),
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          showModalBottomSheet(
+            context: context,
+            builder: (ctx) => SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.add),
+                    title: const Text('Manual Entry'),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const ManualEntryScreen()));
+                    },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.upload_file),
+                    title: const Text('Upload Passbook'),
+                    onTap: () {
+                      Navigator.pop(ctx);
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const UploadPassbookScreen()));
+                    },
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+        icon: const Icon(Icons.add),
+        label: const Text('Add'),
+      ),
     );
   }
 
+  // ========== Helper methods ==========
   Widget _buildStatCard(String title, String value, Color bgColor, Color accent) {
     return Container(
       padding: const EdgeInsets.all(12),

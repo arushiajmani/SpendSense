@@ -11,7 +11,21 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # UI and utilities
   cupertino_icons: ^1.0.8
+
+  # File upload and CSV parsing
+  file_picker: ^8.1.8+1
+  csv: ^5.1.1
+
+  # Permissions
+  permission_handler: ^11.0.0
+
+  # Notification listener (for automatic transaction capture)
+  flutter_notification_listener_plus: ^1.3.7
+
+  # Note: The older 'notification_listener' package is not needed;
+  # flutter_notification_listener_plus replaces it.
 
 dev_dependencies:
   flutter_test:
@@ -21,6 +35,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Add this assets section
   assets:
     - assets/
