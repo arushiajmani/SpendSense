@@ -6,7 +6,7 @@ SpendSense is a financial wellness app that combines AI-driven transaction class
 ## Tech Stack
 - **Framework**: Flutter (Dart)
 - **IDE**: VS Code
-- **Platforms**: Android (emulator/physical), Web, Linux desktop
+- **Platforms**: Android (emulator/physical)
 - **State Management**: StatefulWidget + setState (simple)
 - **Data Source**: Mock JSON (assets/mock_ml_data.json)
 
